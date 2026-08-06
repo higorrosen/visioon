@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visioon Publicidade</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <!-- Ícones Sociais -->
+        <div class="social-icons">
+            <a href="https://api.whatsapp.com/send?phone=5542988714249" target="_blank" aria-label="WhatsApp">
+                <svg viewBox="0 0 24 24"><path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.964 9.964 0 001.333 4.993L2 22l5.233-1.337a9.993 9.993 0 004.779 1.216h.004c5.505 0 9.99-4.478 9.99-9.985a9.972 9.972 0 00-2.926-7.067 9.97 9.97 0 00-7.068-2.927zm5.836 14.192c-.247.697-1.433 1.34-1.996 1.408-.517.062-1.189.157-3.793-.865-3.328-1.306-5.495-4.707-5.659-4.928-.164-.221-1.35-1.796-1.35-3.424 0-1.628.847-2.428 1.147-2.748.299-.32.65-.4.865-.4.216 0 .432.002.616.01.196.009.458-.075.717.553.272.657.943 2.302 1.026 2.472.083.17.139.369.033.58-.106.21-.161.342-.317.525-.156.183-.329.397-.47.533-.153.149-.313.313-.137.618.176.305.784 1.298 1.684 2.102 1.161 1.037 2.138 1.36 2.443 1.51.304.15.483.125.666-.085.183-.211.787-.916.998-1.23.211-.315.422-.262.698-.158.276.105 1.748.824 2.046.973.298.15.497.225.569.35.072.125.072.723-.175 1.42z"/></svg>
+            </a>
+            <a href="https://www.facebook.com/visioonpublicidade" target="_blank" aria-label="Facebook">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.879V14.89h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.989C18.343 21.129 22 16.99 22 12c0-5.523-4.477-10-10-10z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/visioonpublicidade/" target="_blank" aria-label="Instagram">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            <a href="#localizacao" aria-label="Google Maps">
+                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </a>
+        </div>
+        
+        <div class="logo">
+            <img src="images/logo_visioon.png" alt="Visioon Publicidade">
+        </div>
+        
+        <nav>
+            <a href="#inicio" class="active">INÍCIO</a>
+            <a href="#servicos">SERVIÇOS</a>
+            <a href="#localizacao">LOCALIZAÇÃO</a>
+        </nav>
+    </header>
+
+    <!-- PÁGINA INICIAL: MALHA REATIVA -->
+    <main class="hero" id="inicio">
+        <!-- Canvas para a renderização da malha -->
+        <canvas id="networkCanvas"></canvas>
+        <div class="hero-content">
+            <h1>Divulgue sua empresa, produto ou serviço em nossos painéis</h1>
+            <p>Conectando sua marca ao público com alto impacto visual.</p>
+            <a href="https://api.whatsapp.com/send?phone=5542988714249" target="_blank" class="btn-hero">Quero Anunciar</a>
+        </div>
+    </main>
+
+    <!-- AS DEMAIS: JANELAS SPLIT -->
+    <!-- AS DEMAIS: JANELAS SPLIT -->
+    <section id="servicos" class="split-container">
+        <!-- Janela 1: Outdoor -->
+        <div class="split-panel left">
+            <!-- Camada de fundo -->
+            <div class="split-bg bg-outdoor">
+                <img src="images/outdoor.png" alt="">
+            </div>
+            
+            <div class="split-content">
+                <!-- Grupo de texto que vai sumir no hover -->
+                <div class="split-text-group">
+                    <h2>Painéis Externos</h2>
+                    <p>Alcance milhares de pessoas diariamente em pontos estratégicos de São Mateus do Sul e região.</p>
+                </div>
+                
+                <!-- Botões que continuam visíveis -->
+                <div class="split-buttons">
+                    <button class="btn-outline">Ver locais</button>
+                    <a href="https://api.whatsapp.com/send?phone=5542988714249&text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20os%20Painéis%20Externos%20(Outdoor)." target="_blank" class="btn-solid">Quero Contratar</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Janela 2: TV Indoor -->
+        <div class="split-panel right">
+            <!-- Camada de fundo -->
+            <div class="split-bg bg-tv">
+                <img src="images/tv.png" alt="">
+            </div>
+            
+            <div class="split-content">
+                <!-- Grupo de texto que vai sumir no hover -->
+                <div class="split-text-group">
+                    <h2>TVs Indoor</h2>
+                    <p>Atenção garantida. Anuncie onde seu cliente já está, enquanto aguarda ou consome.</p>
+                </div>
+                
+                <!-- Botões que continuam visíveis -->
+                <div class="split-buttons">
+                    <button class="btn-outline">Ver locais</button>
+                    <a href="https://api.whatsapp.com/send?phone=5542988714249&text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20as%20TVs%20Indoor." target="_blank" class="btn-solid">Quero Contratar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCALIZAÇÃO -->
+    <section id="localizacao" class="location-section">
+        <div class="location-content">
+            <div class="location-text">
+                <h2>Onde Estamos</h2>
+                <address>
+                    <strong>Visioon Publicidade</strong><br>
+                    Rua Eduardo Sprada, 930<br>
+                    São Mateus do Sul, PR<br>
+                    <a href="https://api.whatsapp.com/send?phone=5542988714249" target="_blank" class="contact-link">(42) 98871-4249</a>
+                </address>
+            </div>
+            <div class="location-map">
+                <iframe src="https://www.google.com/maps/d/u/3/embed?mid=1YRKfDXEi4pYB6boq7t2XXldZPOZ3gAg&ehbc=2E312F" width="100%" height="400" frameborder="0" style="border:0; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 Visioon Publicidade. Todos os direitos reservados.</p>
+            <p class="assinatura">Desenvolvido por <strong>Visioon</strong> <!-- --></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
