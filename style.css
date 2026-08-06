@@ -1,0 +1,448 @@
+:root {
+    --color-orange-main: #f07c00;
+    --color-orange-light: #f07c00   ;
+    --color-plum-light: #543350;
+    --color-plum-dark: #a64298;
+    --bg-main: var(--color-plum-dark); 
+    --text-white: #ffffff;
+    --text-light: #f0e6ee; 
+    --font-family: 'Quicksand', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-white);
+    font-family: var(--font-family);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* =========================================
+   CABEÇALHO
+   ========================================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    position: fixed;
+    width: 100%;
+    z-index: 100;
+    background: #a64298;
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--color-orange-main);
+}
+
+.social-icons {
+    flex: 1; 
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.social-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background-color: transparent;
+    border: 2px solid rgba(234, 92, 21, 0.5);
+    border-radius: 50%;
+    padding: 6px;
+    transition: all 0.3s ease;
+}
+
+.social-icons svg {
+    width: 100%;
+    height: 100%;
+    fill: var(--color-orange-light);
+    transition: fill 0.3s ease;
+}
+
+.social-icons a:hover {
+    background-color: var(--color-orange-main);
+    border-color: var(--color-orange-main);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(234, 92, 21, 0.4);
+}
+
+.social-icons a:hover svg {
+    fill: var(--text-white);
+}
+
+.logo {
+    text-align: center;
+}
+
+.logo img {
+    height: 50px; /* Ajuste conforme necessário */
+    width: auto;
+}
+
+nav {
+    flex: 1;
+    text-align: right;
+}
+
+nav a {
+    color: var(--text-light);
+    text-decoration: none;
+    margin-left: 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: color 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+nav a:hover, nav a.active {
+    color: var(--color-orange-light);
+}
+
+/* =========================================
+   HERO: MALHA REATIVA
+   ========================================= */
+/* =========================================
+   BOTÃO "QUERO ANUNCIAR" (HERO)
+   ========================================= */
+.btn-hero {
+    display: inline-block;
+    margin-top: 2rem;
+    background: var(--color-orange-main);
+    color: var(--text-white);
+    padding: 15px 40px;
+    border-radius: 30px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 10px 20px rgba(234, 92, 21, 0.3);
+    transition: all 0.3s ease;
+    /* A propriedade abaixo garante que o clique funcione sobre o Canvas */
+    pointer-events: auto; 
+}
+
+.btn-hero:hover {
+    background: var(--color-orange-light);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 25px rgba(234, 92, 21, 0.5);
+}
+
+/* =========================================
+   RODAPÉ (FOOTER) E ASSINATURA
+   ========================================= */
+footer {
+    background-color: var(--bg-secondary);
+    padding: 2rem 5%;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+    z-index: 10;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.assinatura {
+    font-size: 0.85rem;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+}
+
+.assinatura:hover {
+    opacity: 1;
+}
+
+.assinatura strong {
+    color: var(--color-orange-light);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, var(--color-plum-light) 0%, var(--bg-main) 100%);
+    background-image: url('images/background.jpg'); /* Substitua pelo caminho da sua imagem */
+    background-size: cover;
+}
+
+#networkCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    text-align: center;
+    z-index: 2;
+    max-width: 850px;
+    padding: 0 20px;
+    pointer-events: none; /* Deixa o mouse passar direto para a malha no fundo */
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    color: var(--text-white);
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+/* =========================================
+   SERVIÇOS: JANELAS SPLIT
+   ========================================= */
+.split-container {
+    display: flex;
+    width: 100%;
+    height: 80vh; 
+}
+
+.split-panel {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    /* Removemos o cursor pointer geral, pois agora temos links clicáveis dentro da caixa */
+    transition: flex 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border-right: 1px solid rgba(255,255,255,0.05);
+}
+
+.split-bg {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.3;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    z-index: 1;
+}
+
+.bg-outdoor { background-color: var(--color-plum-dark); }
+.bg-tv { background-color: var(--color-plum-light); }
+
+.split-panel:hover {
+    flex: 1.5; 
+}
+
+.split-panel:hover .split-bg {
+    opacity: 0.6; /* Deixe em 1.0 se quiser a imagem sem nenhuma película roxa por cima */
+    transform: scale(1.05); 
+}
+
+/* Container do conteúdo que fica por cima do fundo */
+.split-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 3rem;
+    max-width: 550px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem; /* Separa o grupo de texto do grupo de botões */
+}
+
+/* Grupo de Texto (Este vai sumir) */
+.split-text-group {
+    transition: opacity 0.5s ease;
+}
+
+.split-text-group h2 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--color-orange-main);
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+}
+
+.split-text-group p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: var(--text-light);
+}
+
+/* Mágica do Sumiço: Apenas o texto some no hover */
+.split-panel:hover .split-text-group {
+    opacity: 0;
+}
+
+/* Grupo de Botões (Continuam visíveis) */
+.split-buttons {
+    display: flex;
+    gap: 15px;
+    /* Garante que os botões fiquem fixos e não "pulem" quando o texto sumir */
+    transition: transform 0.5s ease;
+}
+
+/* Botões */
+.btn-outline, .btn-solid {
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-family: 'Quicksand';
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    backdrop-filter: blur(4px);
+}
+
+.btn-outline {
+    background: rgba(0,0,0,0.3);
+    color: white;
+    border: 2px solid var(--color-orange-main);
+}
+
+.btn-outline:hover {
+    background: var(--color-orange-main);
+}
+
+.btn-solid {
+    background: var(--color-orange-main);
+    color: white;
+    border: 2px solid var(--color-orange-main);
+    box-shadow: 0 4px 15px rgba(234, 92, 21, 0.4);
+}
+
+.btn-solid:hover {
+    background: var(--color-orange-light);
+    border-color: var(--color-orange-light);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   LOCALIZAÇÃO E MAPA
+   ========================================= */
+.location-section {
+    padding: 6rem 5%;
+    background-color: var(--color-plum-light);
+}
+
+.location-content {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: var(--bg-main);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.location-text {
+    flex: 1;
+    padding: 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.location-text h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--color-orange-main);
+    margin-bottom: 1.5rem;
+}
+
+.location-text address {
+    font-style: normal;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: var(--text-light);
+}
+
+.contact-link {
+    display: inline-block;
+    margin-top: 1rem;
+    color: var(--color-orange-light);
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 1.3rem;
+}
+
+.contact-link:hover {
+    text-decoration: underline;
+}
+
+.location-map {
+    flex: 1.5;
+    padding: 1rem;
+    background-color: rgba(255,255,255,0.02);
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE (MOBILE)
+   ========================================================================== */
+@media (max-width: 900px) {
+    header {
+        flex-direction: column;
+        padding: 1rem;
+        gap: 1rem;
+    }
+    .social-icons {
+        justify-content: center;
+    }
+    nav {
+        display: none; 
+    }
+    h1 {
+        font-size: 2.2rem;
+    }
+    
+    /* Empilha as janelas split no celular */
+    .split-container {
+        flex-direction: column;
+        height: auto;
+    }
+    .split-panel {
+        padding: 4rem 1rem;
+    }
+    .split-panel:hover {
+        flex: 1; /* Desativa a expansão elástica no touch */
+    }
+    .split-content h2 {
+        font-size: 2.2rem;
+    }
+    
+    /* Empilha a seção de mapas */
+    .location-content {
+        flex-direction: column;
+    }
+    .location-text {
+        padding: 3rem 2rem;
+        text-align: center;
+    }
+}
