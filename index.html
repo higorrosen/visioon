@@ -6,7 +6,6 @@
     <title>Visioon Publicidade</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/png" href="images/logo_visioon.png">
 </head>
 <body>
     <header>
@@ -30,10 +29,12 @@
             <img src="images/logo_visioon.png" alt="Visioon Publicidade">
         </div>
         
+        <!-- Navegação (Lado Direito) -->
         <nav>
             <a href="#inicio" class="active">INÍCIO</a>
             <a href="#servicos">SERVIÇOS</a>
-            <a href="#localizacao">LOCALIZAÇÃO</a>
+            <a href="#impacto">IMPACTO</a>
+            <a href="#contato">CONTATO</a>
         </nav>
     </header>
 
@@ -92,6 +93,85 @@
                     <button class="btn-outline">Ver locais</button>
                     <a href="https://api.whatsapp.com/send?phone=5542988714249&text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20as%20TVs%20Indoor." target="_blank" class="btn-solid">Quero Contratar</a>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DADOS DE IMPACTO INTERATIVOS -->
+    <section id="impacto" class="impact-section">
+        <div class="impact-header">
+            <h2>Alcance, qualidade e segmentação</h2>
+            <p>Oferecemos dados precisos sobre o fluxo de pessoas e veículos nos principais pontos de São Mateus do Sul e região.</p>
+        </div>
+        
+        <div class="impact-cards">
+            <!-- Card 1 -->
+            <div class="impact-card">
+                <div class="stat-number" data-target="15" data-prefix="+">0</div>
+                <div class="stat-label">informação</div>
+            </div>
+            
+            <!-- Card 2 -->
+            <div class="impact-card">
+                <div class="stat-number" data-target="250000">0</div>
+                <div class="stat-label">informação</div>
+            </div>
+            
+            <!-- Card 3 -->
+            <div class="impact-card">
+                <div class="stat-number" data-target="-" data-suffix="%">0</div>
+                <div class="stat-label">informação</div>
+            </div>
+        </div>
+
+        <div class="impact-action">
+            <!-- Botão agora rola a página suavemente até o Google Maps -->
+            <a href="#localizacao" class="btn-outline" style="text-decoration: none; display: inline-block;">Ver atlas de cobertura</a>
+        </div>
+    </section>
+
+    <!-- FORMULÁRIO DE CONTATO -->
+    <section id="contato" class="contact-section">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>Pronto para destacar sua marca?</h2>
+                <p>Fique por dentro das melhores oportunidades, insights de mercado e tendências que vão fazer a diferença no seu negócio.</p>
+                
+                <!-- Opcional: Espaço para fotos de clientes ou equipe (como na referência) -->
+                <!-- Círculo Único com Efeito 3D Pop-out -->
+                <!-- Círculo com Efeito 3D (Pop-out Perfeito) -->
+                <div class="contact-visuals">
+                    <div class="circle-3d-wrapper">
+                        <!-- 1. O fundo roxo com a borda laranja -->
+                        <div class="circle-bg"></div>
+                        
+                        <!-- 2. Metade Inferior: Fica contida dentro da circunferência -->
+                        <div class="img-wrapper-bottom">
+                            <!-- Substitua o src pelo arquivo transparente da sua equipe -->
+                            <img src="images/equipe.png" alt="Equipe Visioon">
+                        </div>
+                        
+                        <!-- 3. Metade Superior: Livre para extrapolar o círculo -->
+                        <div class="img-wrapper-top">
+                            <img src="images/equipe.png" alt="Equipe Visioon">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-form-wrapper">
+                <form action="processa_contato.php" method="POST" class="custom-form">
+                    <input type="text" name="nome" placeholder="Nome" required>
+                    <input type="text" name="empresa" placeholder="Empresa">
+                    <input type="text" name="cidade" placeholder="Cidade">
+                    <input type="tel" name="telefone" placeholder="Telefone" required>
+                    <input type="email" name="email" placeholder="Email" required>
+                    <textarea name="mensagem" placeholder="Mensagem" rows="4" required></textarea>
+                    
+                    <div class="form-action">
+                        <button type="submit" class="btn-solid btn-submit">Fale com a gente!</button>
+                    </div>
+                </form>
             </div>
         </div>
     </section>
