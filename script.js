@@ -93,3 +93,47 @@ function animateCanvas() {
 // Iniciar
 initCanvas();
 animateCanvas();
+
+/* =========================================
+   ANIMAÇÃO DOS CONTADORES DE IMPACTO
+   ========================================= */
+const counters = document.querySelectorAll('.stat-number');
+const speed = 100; // Quanto menor o número, mais rápida a contagem
+
+// O Observador verifica quando a seção aparece na tela
+const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const counter = entry.target;
+            const target = +counter.getAttribute('data-target');
+            const prefix = counter.getAttribute('data-prefix') || '';
+            const suffix = counter.getAttribute('data-suffix') || '';
+            
+            const updateCount = () => {
+                // Pega o valor atual (removendo pontos e prefixos para cálculo)
+                const currentStr = counter.innerText.replace(/\D/g, '');
+                const count = +currentStr;
+                
+                // Calcula o incremento
+                const inc = target / speed;
+                
+                if (count < target) {
+                    // Adiciona o incremento, formata com pontos e chama a função de novo
+                    counter.innerText = prefix + Math.ceil(count + inc).toLocaleString('pt-BR') + suffix;
+                    setTimeout(updateCount, 15);
+                } else {
+                    // Garante que o número final seja exato
+                    counter.innerText = prefix + target.toLocaleString('pt-BR') + suffix;
+                }
+            };
+            
+            updateCount();
+            observer.unobserve(counter); // Faz a animação acontecer apenas uma vez
+        }
+    });
+}, { threshold: 0.5 }); // Só inicia quando 50% do card estiver visível
+
+// Inicia a observação de cada número
+counters.forEach(counter => {
+    observer.observe(counter);
+});
